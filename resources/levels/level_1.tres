@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LevelData" format=3]
+
+[ext_resource type="Script" uid="uid://bj1wa48nr8t12" path="res://scripts/resources/level_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/rounds/round_1.tres" id="2"]
+[ext_resource type="Resource" path="res://resources/rounds/round_2.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"level_1"
+display_name = "Forest Path"
+difficulty = 1
+rounds = Array[Resource]([ExtResource("2"), ExtResource("3")])
+boss_pool = Array[Resource]([])
+level_scene = "res://scenes/levels/level_template.tscn"
+starting_gold = 200
+paths = Array[Curve2D]([])
+placement_zones = Array[Rect2]([])

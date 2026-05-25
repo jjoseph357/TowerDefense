@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" uid="uid://cm1u7f34cxt4r" path="res://scripts/resources/monster_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dd8f1b2v1m1j0" path="res://scenes/monsters/base_monster.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dwarf_gunner"
+display_name = "Dwarf Gunner"
+species = "dwarf"
+variant = "gunner"
+hp = 100
+attack_damage = 50.0
+attack_speed = 0.5
+range_radius = 300.0
+attack_type = "projectile"
+element = "none"
+placement_cost = 100
+upgrade_cost_base = 80
+upgrade_pool = Array[Resource]([])
+scene = ExtResource("2")
+description = "Very long-range sniper."

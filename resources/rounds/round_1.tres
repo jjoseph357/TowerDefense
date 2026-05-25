@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RoundData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/round_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/enemies/goblin_raider.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+round_number = 1
+enemy_pool = Array[Resource]([ExtResource("2")])
+spawn_count_min = 5
+spawn_count_max = 8
+spawn_interval = 1.5
+has_boss = false

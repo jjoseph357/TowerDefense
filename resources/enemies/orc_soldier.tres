@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/base_enemy.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"orc_soldier"
+display_name = "Orc Soldier"
+hp = 120
+speed = 40.0
+armor = 5.0
+magic_resist = 0.0
+damage = 15.0
+attack_range = 0.0
+reward_gold = 15
+lives_cost = 2
+is_boss = false
+is_flying = false
+scene = ExtResource("2")

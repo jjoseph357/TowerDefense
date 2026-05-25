@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" uid="uid://cm1u7f34cxt4r" path="res://scripts/resources/monster_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dd8f1b2v1m1j0" path="res://scenes/monsters/base_monster.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"wind_harpy"
+display_name = "Wind Harpy"
+species = "harpy"
+variant = "wind"
+hp = 100
+attack_damage = 15.0
+attack_speed = 2.5
+range_radius = 160.0
+attack_type = "projectile"
+element = "wind"
+placement_cost = 80
+upgrade_cost_base = 60
+upgrade_pool = Array[Resource]([])
+scene = ExtResource("2")
+description = "Rapid fire wind projectiles."

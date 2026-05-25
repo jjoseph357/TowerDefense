@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" uid="uid://cm1u7f34cxt4r" path="res://scripts/resources/monster_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dd8f1b2v1m1j0" path="res://scenes/monsters/base_monster.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"goblin_shaman"
+display_name = "Goblin Shaman"
+species = "goblin"
+variant = "shaman"
+hp = 80
+attack_damage = 12.0
+attack_speed = 1.0
+range_radius = 128.0
+attack_type = "projectile"
+element = "none"
+placement_cost = 60
+upgrade_cost_base = 40
+upgrade_pool = Array[Resource]([])
+scene = ExtResource("2")
+description = "Ranged magic damage, slows enemies."

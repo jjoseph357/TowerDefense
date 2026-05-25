@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Script" uid="uid://cm1u7f34cxt4r" path="res://scripts/resources/monster_data.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dd8f1b2v1m1j0" path="res://scenes/monsters/base_monster.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"diablo"
+display_name = "Diablo"
+species = "demon"
+variant = "shadow"
+hp = 400
+attack_damage = 150.0
+attack_speed = 1.0
+range_radius = 256.0
+attack_type = "aoe"
+element = "shadow"
+placement_cost = 300
+upgrade_cost_base = 200
+upgrade_pool = Array[Resource]([])
+scene = ExtResource("2")
+description = "Shadow AoE, instant-kills low HP enemies."

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dvt5j8n4y2b3c"]
+
+[ext_resource type="Script" uid="uid://by8kvscvmoau3" path="res://scripts/systems/level_manager.gd" id="1"]
+[ext_resource type="Script" uid="uid://5rn7puu2jrnv" path="res://scripts/systems/placement_manager.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://dtn8k7n6b8g2y" path="res://scenes/ui/hud.tscn" id="3"]
+[ext_resource type="Resource" path="res://resources/levels/level_1.tres" id="4"]
+[ext_resource type="PackedScene" uid="uid://cxp3k4j1b9s7a" path="res://scenes/ui/reward_popup.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://cb5c0e1x2d3a1" path="res://scenes/ui/upgrade_panel.tscn" id="6"]
+
+[sub_resource type="Curve2D" id="Curve2D_p3xqq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 160, 0, 0, 0, 0, 320, 160, 0, 0, 0, 0, 320, 480, 0, 0, 0, 0, 640, 480, 0, 0, 0, 0, 640, 160, 0, 0, 0, 0, 960, 160, 0, 0, 0, 0, 960, 800)
+}
+point_count = 7
+
+[sub_resource type="TileSet" id="TileSet_8c22v"]
+tile_size = Vector2i(16, 16)
+
+[node name="LevelTemplate" type="Node2D"]
+metadata/placement_zones = [Rect2(0, 0, 1280, 960)]
+metadata/zone_types = PackedStringArray("any")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_set = SubResource("TileSet_8c22v")
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_p3xqq")
+
+[node name="PathVisuals" type="Line2D" parent="Path2D"]
+points = PackedVector2Array(0, 160, 320, 160, 320, 480, 640, 480, 640, 160, 960, 160, 960, 800)
+width = 32.0
+default_color = Color(0.6, 0.5, 0.4, 1)
+
+[node name="LevelManager" type="Node" parent="." node_paths=PackedStringArray("reward_popup")]
+script = ExtResource("1")
+level_data = ExtResource("4")
+reward_popup = NodePath("../RewardPopupCanvas/RewardPopup")
+
+[node name="PlacementManager" type="Node" parent="." node_paths=PackedStringArray("level_manager")]
+script = ExtResource("2")
+level_manager = NodePath("../LevelManager")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("level_manager", "placement_manager") instance=ExtResource("3")]
+level_manager = NodePath("../LevelManager")
+placement_manager = NodePath("../PlacementManager")
+
+[node name="RewardPopupCanvas" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="RewardPopup" parent="RewardPopupCanvas" instance=ExtResource("5")]
+
+[node name="UpgradePanelCanvas" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="UpgradePanel" parent="UpgradePanelCanvas" instance=ExtResource("6")]
